@@ -4,7 +4,11 @@ In the first stage of evaluating a submission, the framework will iterate throug
 
 File checks are contained in the `"files"` property of the rubric or by clicking the "Files" button in the [editor](https://alexv-anderson.github.io/gradescope-autograder-editor/)
 
-## Specific Names
+## Listing Requiring Files
+
+The simplest file checks involve enumerating what files the student should include in their submission. If any requirement is listed, then any submission will fail unless all file requirements are met.
+
+### Specific Names
 
 If there are files which must have particular names, they should added to this list.
 
@@ -24,7 +28,7 @@ This would result in the following rubric
 }
 ```
 
-## Specific Patterns
+### Specific Patterns
 
 If there are required files which must match a given pattern, then they can be listed alongside the required names. Each entry takes a regular expression and the number of files which must match that pattern.
 
@@ -45,6 +49,45 @@ This would result in the following rubric
           "count": 2
         }
       ]
+    }
+  }
+}
+```
+
+### Allowed Files
+
+If there are additional _(optional)_ files that you want to all in submissions, then you can add regular expressions for those files in the "Allowed" table
+
+<img width="389" height="291" alt="image" src="https://github.com/user-attachments/assets/5fc4336d-170a-4030-9003-e4f90ba27848" />
+
+This results in the following rubric
+
+```json
+{
+  "files": {
+    "allowed": [".md"]
+  }
+}
+```
+
+## Preventing Unwanted Files
+
+Instead of listing files that are required, you can list files that are not allowed.
+
+You can list regular expressions for files which are not allowed in a student's submission. These regular expressions can be added in the "Forbidden" table in the [editor](https://alexv-anderson.github.io/gradescope-autograder-editor/). Notice that exceptions can also be listed. 
+
+<img width="389" height="336" alt="image" src="https://github.com/user-attachments/assets/95c8ff10-ea2c-49c3-8764-df436f5bb824" />
+
+For this submission, all Python files are forbidden except for a `etl.py`
+
+This would result in the following rubric
+
+```json
+{
+  "files": {
+    "forbidden": {
+      "patterns": [".py"],
+      "exceptions": ["etl.py"]
     }
   }
 }
