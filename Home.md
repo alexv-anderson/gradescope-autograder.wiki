@@ -11,7 +11,7 @@ What happens in each stage is described in the framework's rubric which is a JSO
 
 Each of the steps can be modified in its own section of the [editor](https://alexv-anderson.github.io/gradescope-autograder-editor/).
 
-## File Checks
+## 1st Stage: File Checks
 
 An optional stage where the framework can validate the name of files in the submission and copy in support files which are provided by the instructor.
 
@@ -20,13 +20,27 @@ Examples:
 - Ensure that student's don't upload their own copy of a instructor supplied file
 - Copy in a large data file to be processed.
 
-## Content Checks
+## 2nd Stage: Content Checks
 
-An optional stage in which the framework will check to see if the content of any line of the student's files match a forbidden pattern.
+If you want to ensure that students are not using advanced techniques or libraries, then you can add regular expressions to check for indicators of those forbidden features. Here is an example of ensuring that students only use Java's `Scanner` class but not other portions of the standard library before they have been introduced
 
+<img width="478" height="451" alt="image" src="https://github.com/user-attachments/assets/5c027b8b-e940-424f-a522-2105cdb377ee" />
+
+This results in the following rubric
+
+```json
+{
+  "content" {
+    "forbidden": {
+      "patterns": ["import"],
+      "exceptions": ["import\\s*java.util.Scanner"]
+    }
+  }
+}
+```
 ## Compile
 
-An optional stage where source code can be compiled before test cases are run.
+If you are working with a compiled language, then the framework allows you to specify the shell command necessary to compile/build the application and award points for successfully passing the compiler's checks.
 
 ## Test Cases
 
