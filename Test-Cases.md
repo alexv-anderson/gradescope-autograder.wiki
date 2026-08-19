@@ -18,3 +18,7 @@ It is possible to execute any number of shell commands before or after the test 
 ## Standard Output Criteria
 
 The framework streams the input from a separate file which means that output lines which typically end with input from the user will not have a new line character which increases the difficulty of automatically evaluating output. As a result, when the criteria use the checkbox to indicate if the line needs special handing due to expected user input.
+
+Here is an example of a test case where students must double the input provided
+
+<img width="1388" height="820" alt="image" src="https://github.com/user-attachments/assets/b4b3d391-f83f-45e5-a84f-f409ccb45e6a" />
